@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Doce Café</title>
+    <!--
+      GitHub Pages não tem servidor configurável para fallback de SPA: ao
+      acessar/atualizar uma rota como /doce-cafe-site/sabores/cafe diretamente,
+      ele serve este 404.html. O script abaixo redireciona de volta para
+      index.html codificando o caminho original numa query string; um script
+      equivalente em index.html desfaz a codificação antes do React Router
+      montar. Padrão: https://github.com/rafgraph/spa-github-pages
+    -->
+    <script>
+      var segmentCount = 1;
+      var l = window.location;
+      l.replace(
+        l.protocol + "//" + l.hostname + (l.port ? ":" + l.port : "") +
+        l.pathname.split("/").slice(0, 1 + segmentCount).join("/") + "/?/" +
+        l.pathname.slice(1).split("/").slice(segmentCount).join("/").replace(/&/g, "~and~") +
+        (l.search ? "&" + l.search.slice(1).replace(/&/g, "~and~") : "") +
+        l.hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,13 +1,11 @@
-import { Contato } from "./components/Contato";
-import { Destaques } from "./components/Destaques";
-import { Essencia } from "./components/Essencia";
-import { Experiencia } from "./components/Experiencia";
+import { Route, Routes } from "react-router-dom";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
-import { Hero } from "./components/Hero";
-import { ProvaSocial } from "./components/ProvaSocial";
-import { Universo } from "./components/Universo";
-import { VisiteNos } from "./components/VisiteNos";
+import { HomePage } from "./pages/HomePage";
+import { SaborBaunilhaPage } from "./pages/SaborBaunilhaPage";
+import { SaborCafePage } from "./pages/SaborCafePage";
+import { SaborCanelaPage } from "./pages/SaborCanelaPage";
+import { SaborMorangoPage } from "./pages/SaborMorangoPage";
 
 function App() {
   return (
@@ -22,14 +20,13 @@ function App() {
       <Header />
 
       <main id="conteudo">
-        <Hero />
-        <Essencia />
-        <Universo />
-        <Experiencia />
-        <Destaques />
-        <ProvaSocial />
-        <VisiteNos />
-        <Contato />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/sabores/cafe" element={<SaborCafePage />} />
+          <Route path="/sabores/morango" element={<SaborMorangoPage />} />
+          <Route path="/sabores/baunilha" element={<SaborBaunilhaPage />} />
+          <Route path="/sabores/canela" element={<SaborCanelaPage />} />
+        </Routes>
       </main>
 
       <Footer />

@@ -16,6 +16,12 @@ dist-ssr
 # faz parte do site — as fotos usadas já estão em src/assets/fotos-vitrine)
 imagens-vitrine
 
+# Imagens originais de IA (antes do recorte de fundo) das ilustrações de
+# sabor — material de trabalho, não usado pelo site (que importa os .webp
+# já recortados, na mesma pasta)
+src/assets/sabores/**/*.jpeg
+src/assets/sabores/**/*.jpg
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

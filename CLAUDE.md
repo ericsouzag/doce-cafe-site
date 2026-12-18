@@ -50,6 +50,8 @@ Nunca ilustração ou ícone estilizado para produto, ambiente ou pessoas, e nun
 
 Atualmente (16/11/2026) todas as fotos do site são reais da cliente, organizadas em `src/assets/fotos-cliente/` (Instagram) e `src/assets/fotos-vitrine/` (fotos enviadas diretamente, categorizadas em `imagens-vitrine/` por tipo: bolos/doces, lanches/salgados, cafés, bebidas, ambiente). Nenhuma foto de banco público restante.
 
+**Exceção consciente (18/12/2026):** as páginas de sabor (`/sabores/cafe`, `/sabores/morango`, `/sabores/baunilha`, `/sabores/canela`) usam ilustrações 3D geradas por IA (`src/assets/sabores/`, estilo "puffy"/fosco com fundo recortado) como elementos decorativos flutuantes — não como foto de produto, ambiente ou pessoa. Decisão do usuário ao pedir a réplica da estrutura de categorias do site Cheira Bem (ver `efeito-elementos-flutuantes.md` na raiz do repositório de projetos). A regra acima continua valendo integralmente para fotos de produto/ambiente/pessoas.
+
 ## Regras de animação
 
 - Biblioteca padrão: [Motion](https://motion.dev/docs). GSAP só se uma seção exigir timeline complexa que o Motion não resolve.

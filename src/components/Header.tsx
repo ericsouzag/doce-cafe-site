@@ -1,9 +1,11 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Link, useLocation } from "react-router-dom";
 
 const NAV_LINKS = [
   { href: "#essencia", label: "Essência" },
   { href: "#universo", label: "Universo" },
+  { href: "#sabores", label: "Sabores" },
   { href: "#experiencia", label: "Experiência" },
   { href: "#destaques", label: "Destaques" },
   { href: "#visite-nos", label: "Visite-nos" },
@@ -17,6 +19,12 @@ export function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+  const hrefFor = (hash: string) => (isHome ? hash : `/${hash}`);
+  // Fora da home, o hero de cada página de sabor é claro (fundo creme), então
+  // o header precisa ficar sólido desde o topo, não só ao rolar.
+  const solidDesktop = scrolled || !isHome;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -62,40 +70,41 @@ export function Header() {
 
   return (
     <>
-      {/* Desktop: barra completa, com fundo sólido só depois de rolar. */}
+      {/* Desktop: barra completa, com fundo sólido ao rolar ou fora da home
+          (as páginas de sabor têm hero claro, sem a foto escura da home). */}
       <header
         className={`fixed inset-x-0 top-0 z-50 hidden transition-colors duration-300 md:block ${
-          scrolled ? "bg-creme/95 shadow-sm backdrop-blur-sm" : "bg-transparent"
+          solidDesktop ? "bg-creme/95 shadow-sm backdrop-blur-sm" : "bg-transparent"
         }`}
       >
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
-          <a
-            href="#topo"
+          <Link
+            to="/"
             className={`font-heading text-2xl italic transition-colors ${
-              scrolled ? "text-cafe" : "text-creme"
+              solidDesktop ? "text-cafe" : "text-creme"
             }`}
           >
             doce café.
-          </a>
+          </Link>
 
           <nav aria-label="Navegação principal" className="flex items-center gap-8">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
-                href={link.href}
+                to={hrefFor(link.href)}
                 className={`text-sm font-medium tracking-wide transition-colors hover:text-canela ${
-                  scrolled ? "text-grafite" : "text-creme"
+                  solidDesktop ? "text-grafite" : "text-creme"
                 }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
-            <a
-              href="#contato"
+            <Link
+              to={hrefFor("#contato")}
               className="rounded-full bg-canela px-5 py-2 text-sm font-medium text-creme transition-transform hover:scale-[1.03] active:scale-95"
             >
               Fale conosco
-            </a>
+            </Link>
           </nav>
         </div>
       </header>
@@ -104,12 +113,12 @@ export function Header() {
           direito, ambos com fundo sempre sólido — não dependem do scroll
           nem da foto de fundo ter carregado para ter contraste (era o que
           fazia o header "sumir" antes de a imagem do hero aparecer). */}
-      <a
-        href="#topo"
+      <Link
+        to="/"
         className="fixed left-4 top-4 z-50 rounded-full bg-cafe px-4 py-2.5 font-heading text-base italic text-creme shadow-md md:hidden"
       >
         doce café.
-      </a>
+      </Link>
 
       <button
         ref={toggleRef}
@@ -170,22 +179,22 @@ export function Header() {
 
               <nav aria-label="Navegação mobile" className="mt-8 flex flex-col gap-1">
                 {NAV_LINKS.map((link) => (
-                  <a
+                  <Link
                     key={link.href}
-                    href={link.href}
+                    to={hrefFor(link.href)}
                     onClick={() => setMenuOpen(false)}
                     className="rounded-lg px-3 py-3 text-base font-medium text-grafite hover:bg-rose/20"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 ))}
-                <a
-                  href="#contato"
+                <Link
+                  to={hrefFor("#contato")}
                   onClick={() => setMenuOpen(false)}
                   className="mt-2 rounded-full bg-canela px-5 py-3 text-center text-base font-medium text-creme"
                 >
                   Fale conosco
-                </a>
+                </Link>
               </nav>
             </motion.div>
           </motion.div>
